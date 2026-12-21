@@ -1,0 +1,17 @@
+id: 50802023921-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-21T12:38:01Z'
+ended_at: '2026-12-21T12:39:21Z'
+commit: b812754a3adcdd2ce301de5894f650069a75e14c
+work_list: sha256:409bc56ba98f75addac27f349ef090f82cbb04ca02276e3e4addff3cc6745e38
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.77.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 1
+outcome: agent_failed
+url: https://github.com/lmodel/cis-controls/actions/runs/50802023921/attempts/1
