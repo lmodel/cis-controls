@@ -137,10 +137,10 @@ def test_a_blocked_reader_could_not_finish(watch, tmp_path):
     each a check that could not finish, and still give a report."""
     answers = _answers(watch)
     answers[watch.PAGES[0]] = _http_error(watch.PAGES[0], 403)
-    answers[watch.PAGES[1]] = urllib.error.URLError("Connection refused")
+    answers[watch.PAGES[1]] = urllib.error.URLError(OSError("Connection refused"))
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert f"**The check of {watch.PAGES[0]} could not finish: `HTTP Error 403" in text
     assert f"**The check of {watch.PAGES[1]} could not finish: `<urlopen error" in text
 
@@ -216,3 +216,24 @@ def test_no_credentials_are_sent(watch, monkeypatch):
     monkeypatch.setattr(watch.urllib.request, "urlopen", urlopen)
     watch._get(watch.PAGES[0])
     assert set(sent["headers"]) == {"User-agent"}
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
