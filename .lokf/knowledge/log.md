@@ -1,5 +1,17 @@
 # Change Log
 
+## 2027-01-01
+
+* **Changed**: Upstream watch now tolerates one week a source does not answer before it counts as a finding, and closes its issue once the check passes, as `.github/workflows/upstream-watch.yaml` and `.github/scripts/report-issue.sh` do since #46.
+* **Changed**: `scripts/check_upstream_release.py` now exits 2, not 1, when a source merely does not answer, and Upstream watch tolerates one such week before it opens an issue, since #46.
+* **Changed**: Security policy follows SECURITY.md: the knowledge release attaches two assets by default, not three, with the Copilot skill zip now gated by `KNOWLEDGE_M365_ENABLED`.
+* **Changed**: Test data and tests notes the eleven cases `tests/test_watch.py` added for which failures its `_unanswered` helper counts as no answer, since #46.
+* **Changed**: Generated artefacts adds `project/linkml/` and `project/rdf/`, written by the `gen-merged-schema` and `gen-rdf` recipes `project.justfile` added (#16), which no concept named.
+* **Changed**: Knowledge Registrar's weekly schedule moved off the start of the hour, to 06:17 UTC, where GitHub delays scheduled runs less.
+* **Changed**: Knowledge Librarian now fires daily and runs on one weekday of the repository's own, installs the ktl-librarian skill from the `ktl` package rather than a pinned skills-repository ref, and writes a run record to `knowledge-run-records` through two added jobs, `record` and `keep`.
+* **Changed**: Knowledge sync now runs daily, not weekly, and syncs from a package index's `ktl` release rather than reading a GitHub release's manifest directly; its former `review` job is gone, replaced by a held `knowledge-sync-workflows` artifact a person applies by hand.
+* **Changed**: Knowledge Release's Copilot skill zip is now opt-in behind `KNOWLEDGE_M365_ENABLED`, not attached by default, and the workflow now also packs an evidence table and signs every asset with a build-provenance attestation.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

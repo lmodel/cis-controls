@@ -28,7 +28,7 @@ sources:
     title: NEIGHBOURS, ROOTS and the tests
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T12:14:49Z"
+  at: "2027-01-01T13:57:06Z"
 status: draft
 ---
 
@@ -58,7 +58,8 @@ status: draft
 - the pinned version gone, or a page gone;
 - a blocked reader, a connection cut off, or a charset Python does not know;
 - a redirect, and the site's text quoted as code;
-- no credentials sent.
+- no credentials sent;
+- which failures count as "no answer" and which do not: a 403, a 429, a 503, a refused connection, a timeout or a cut-off read count; a 404, a 302, another redirect refusal, an error of another shape or a missing file do not.
 
 `tests/test_schema_rules.py` checks the adapt copy. It holds each neighbour copy in `tests/neighbours/` to its release's checksum: slsa v0.7.0, github-actions v0.3.0, oscal v0.1.2, spdx v0.1.0, nist-sp-800-218 v0.1.1, nist-sp-800-53 v0.1.0, nist-sp-800-171 v0.1.0, nist-csf-v2 v0.1.0 and in-toto v0.1.0. It checks that:
 

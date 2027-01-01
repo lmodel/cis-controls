@@ -15,6 +15,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-10-31T01:04:53Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2027-01-01T13:57:06Z"
 ---
 
 # Validate data against the schema

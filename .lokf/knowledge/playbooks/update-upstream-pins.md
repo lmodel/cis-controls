@@ -16,7 +16,7 @@ sources:
     title: the two tests
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T23:47:49Z"
+  at: "2027-01-01T13:57:06Z"
 status: draft
 ---
 
@@ -29,7 +29,8 @@ Instead, the script reads two public pages: CIS's page for Version 8.1 and the l
 - **A page names a newer version** than the pinned edition, 8.1.2, such as v8.2 or v9. Read what CIS changed, decide whether the schema moves to it, and move the pins.
 - **A page no longer names v8.1.** Find out whether CIS has replaced or withdrawn it.
 - **A page is gone**, with HTTP 404 or 410. Find where CIS now publishes the Controls, and move the pins.
-- **A check could not finish**: CIS's site refused the reader, the network failed, or the page named no version, as a page that blocks automated readers does. Read the page in a browser.
+
+It exits 2, not 1, when nothing else needs a person but a source did not answer: CIS's site refused the reader with a 403 or a 503, the connection timed out, or the page named no version, as a page that blocks automated readers does. [Upstream watch](../workflows/upstream-watch.md) tolerates one such week, and opens an issue only when the same source still has not answered the week after. Read either finding's page in a browser.
 
 The report also says when a page redirected to another address. The script cannot see a revision that keeps the version CIS's site shows, such as a v8.1.3 that the site still calls 8.1. It cannot check the licence either, because no page that can be read without registering states it.
 
